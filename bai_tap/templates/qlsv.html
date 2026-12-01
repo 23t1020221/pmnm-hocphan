@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sinh viên (CSDL)</title>
+</head>
+<body>
+    <h1>Danh sách sinh viên (CSDL)</h1>
+
+    {% if students %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>MSSV</th>
+            <th>Họ tên</th>
+            <th>GPA</th>
+        </tr>
+        {% for sv in students %}
+        <tr>
+            <td>{{ sv.id }}</td>
+            <td>{{ sv.mssv }}</td>
+            <td>{{ sv.name }}</td>
+            <td>{{ sv.gpa }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Chưa có dữ liệu, hãy mở <a href="{{ url_for('add_sample') }}">/them-mau</a> trước.</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('index') }}">Quay lại trang chủ</a>
+</body>
+</html>
